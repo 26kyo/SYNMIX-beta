@@ -18,7 +18,8 @@ INPUT & OUTPUT:
   --geno-file <file>            Override input genotype file
   --snp-file <file>             Override input .snp/.bim file
   --ind-file <file>             External 3-col .ind or 2-col <id> <pop> map (2-col map & BED+.fam
-                                align by ID; text EIGENSTRAT replaces by genotype-column order)
+                                align by ID; short IID fallback requires a unique IID).
+                                Replacement .fam and text EIGENSTRAT .ind use column order.
 
 METHOD & FILTERS:
   --pi-pops <pop1,pop2,...>     Populations for pi (no spaces)

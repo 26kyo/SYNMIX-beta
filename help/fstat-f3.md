@@ -26,8 +26,9 @@ INPUT & OUTPUT:
                                   gfromp/familynames/hashcheck; CLI overrides parfile)
   --geno-file, --bed-file <file>  Override genotype file (.bed / .geno)
   --snp-file, --bim-file <file>   Override SNP/BIM file (.snp / .bim)
-  --ind-file, --fam-file <file>   Override IND/FAM file (aligns by ID for .bed/.fam;
-                                  text EIGENSTRAT follows original genotype-column order)
+  --ind-file, --fam-file <file>   With -i panel.bed and its original .fam, align a .ind by ID.
+                                  Replacement .fam, text EIGENSTRAT and explicit three-file
+                                  input without -i use genotype-column order.
   --popfile <file>                (required unless --sources or -p) 3-pop tuple file (no header; ':' allowed)
                                   Example row: Source1 Source2 Target  (or Pop1 Pop2 Outgroup)
   --target <pop>                  Target population for admixture f3 (pair with --sources)

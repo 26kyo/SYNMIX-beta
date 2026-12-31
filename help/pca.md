@@ -19,7 +19,7 @@ EXAMPLES:
 
   # Pruned-panel workflow: kin -> pca -> pca qc
   synmix -t 8 kin -i panel.bed -o kin_out --prune-ind pruned.ind
-  synmix -t 8 pca -i panel.bed --ind-file pruned.ind --ref-pops ModernRef -o pca_out
+  synmix -t 8 pca -i panel.bed --ind-file pruned.ind --poplist ref.pops -o pca_out
   synmix pca qc --evec pca_out.evec -i panel.bed --ind-file pruned.ind --poplist ref.pops -o pca_qc
 
 INPUT & OUTPUT:
@@ -27,8 +27,9 @@ INPUT & OUTPUT:
   -p, --par <file>                (replaces -i) Parameter file (supports DIR: macro; rejects unsupported keys)
   --geno-file <file>              Override genotype file
   --snp-file <file>               Override .snp or .bim file
-  --ind-file <file>               Override .ind or .fam file (aligns by ID for .bed/.fam;
-                                  text EIGENSTRAT follows original genotype-column order)
+  --ind-file <file>               With -i panel.bed and its original .fam, align a .ind by ID.
+                                  Replacement .fam, text EIGENSTRAT and explicit three-file
+                                  input without -i use genotype-column order.
   -o, --out <prefix>              Output prefix (<prefix>.evec and <prefix>.eval)
   --evec <file>                   Output .evec path (default: stdout unless -o set)
   --eval <file>                   Output .eval path
@@ -44,8 +45,8 @@ PROJECTION & SHRINKAGE:
   --truncate-rank [YES|NO]        Clamp -k to numeric rank instead of failing on lam <= 1e-12 (default: NO)
 
 METHOD & FILTERS:
-  --altnormstyle [YES|NO]         Allele-freq scaling formula (default: YES)
-  --fancynorm [YES|NO]            Standardize SNPs by sqrt(p(1-p)) (default: YES)
+  --altnormstyle <YES|NO>         Allele-freq scaling formula (default: YES)
+  --fancynorm <YES|NO>            Standardize SNPs by sqrt(p(1-p)) (default: YES)
   --minallelecnt <N>              Min minor allele count in ref (default: 1)
   --maxmissing <N>                Max missing count in ref (default: 9999999)
   --chrom-map <FILE>              Rename input chromosomes before filtering (source/target TSV)
@@ -53,12 +54,12 @@ METHOD & FILTERS:
   --chrom <label>                 Restrict to a numbered chromosome or X
   --nochrom <label>               Exclude a chromosome by number or recognized label
   --noxdata [YES|NO]              Exclude X (default: YES unless --chrom selects X)
-  --malexhet [YES|NO]             Retain het on male X chrom (default: NO)
+  --malexhet <YES|NO>             Retain het on male X chrom (default: NO)
   --badsnp <file>                 Excluded SNP IDs file
   --id2pops <id1:id2:...>         Map sample IDs to own populations
-  --familynames [YES|NO]          Prepend FID: for .fam (default: YES)
+  --familynames <YES|NO>          Prepend FID: for .fam (default: YES)
   --group-from-fid [YES|NO]       Use .fam col 1 (FID) as group and ignore phenotype (default: NO)
-  --hashcheck [YES|NO]            Validate EIG/PACKED hashes (default: YES)
+  --hashcheck <YES|NO>            Validate EIG/PACKED hashes (default: YES)
 
 RUNTIME:
   -t, --threads <N>               Worker threads (default: auto <= 16)

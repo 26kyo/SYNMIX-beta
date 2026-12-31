@@ -13,15 +13,16 @@ EXAMPLES:
   synmix -t 8 kin -i panel.bed -o kin_out --prune-ind pruned.ind
 
   # Downstream handoff to PCA and pca qc using the pruned .ind
-  synmix -t 8 pca -i panel.bed --ind-file pruned.ind --ref-pops RefPop -o pca_out
+  synmix -t 8 pca -i panel.bed --ind-file pruned.ind --poplist ref.pops -o pca_out
   synmix pca qc --evec pca_out.evec -i panel.bed --ind-file pruned.ind --poplist ref.pops -o pca_qc
 
 INPUT & OUTPUT:
   -i, --in <prefix|file>      (required) Dataset prefix or file (.bed/.bim/.fam/.geno/.snp/.ind)
   --geno-file <file>          Override genotype file
   --snp-file <file>           Override .snp or .bim file
-  --ind-file <file>           Override .ind or .fam file (aligns by ID for .bed/.fam;
-                              text EIGENSTRAT follows original genotype-column order)
+  --ind-file <file>           With -i panel.bed and its original .fam, align a .ind by ID.
+                              Replacement .fam, text EIGENSTRAT and explicit three-file
+                              input without -i use genotype-column order.
   -o, --out <prefix>          Output prefix (<prefix>.kin.tsv [+ <prefix>.prune.tsv]; default: stdout)
 
 FILTERING & NAMING:

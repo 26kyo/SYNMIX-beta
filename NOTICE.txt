@@ -1,4 +1,4 @@
-synmix-beta-1.0.0 (synmix v1.0.0-beta; core engine aligned with SYNMIX v2.5.5)
+synmix-beta-1.0.2 (synmix v1.0.2-beta; core engine aligned with SYNMIX v2.5.5)
 Copyright (c) 2026 Lingda Sun (26kyo)
 
 This package is provided for download and evaluation. It contains the

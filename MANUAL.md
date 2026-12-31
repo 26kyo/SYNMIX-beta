@@ -1,12 +1,12 @@
-# `synmix-beta-1.0.1` 中文使用手册
+# `synmix-beta-1.0.2` 中文使用手册
 
 [返回下载页](README.md) · [古 DNA 实战上手](QUICKSTART.md) · [总帮助](help/synmix.md) · [格式矩阵](help/io-matrix.md) · [命令列表](help/list.md) · [版本](help/version.md)
 
-`synmix-beta-1.0.1`（`--version` 输出 `synmix v1.0.1-beta`）的核心计算引擎与 `SYNMIX v2.5.5` 保持一致，同时合入了完整的 `--help` 文本修订及两处 `fstat` 命令行校验与退出码修正。本手册基于安装包内 `example/` 合成数据，按常规古 DNA 分析顺序演示全部 8 个核心命令的基本用法与关键边界条件。
+`synmix-beta-1.0.2`（`--version` 输出 `synmix v1.0.2-beta`）的核心计算引擎与 `SYNMIX v2.5.5` 保持一致，同时合入了完整的 `--help` 文本修订及两处 `fstat` 命令行校验与退出码修正。本手册基于安装包内 `example/` 合成数据，按常规古 DNA 分析顺序演示全部 8 个核心命令的基本用法与关键边界条件。
 
 ## 运行约定与示例数据说明
 
-解压后从 `synmix-beta-1.0.1/` 进入 `example/` 目录，第 1–6 节示例默认在同一目录内按顺序执行。如需重复运行，建议重新解压一份新的 `example/` 目录，以避免旧输出文件混入。
+解压后从 `synmix-beta-1.0.2/` 进入 `example/` 目录，第 1–6 节示例默认在同一目录内按顺序执行。如需重复运行，建议重新解压一份新的 `example/` 目录，以避免旧输出文件混入。
 
 ```bash
 cd example

@@ -3,7 +3,7 @@
 [手册](../MANUAL.md) · [下载](../README.md)
 
 ```text
-synmix v1.0.1-beta — integrated aDNA toolkit
+synmix v1.0.2-beta — integrated aDNA toolkit
 
 USAGE:
   synmix [GLOBAL OPTIONS] <command> [OPTIONS]
@@ -40,7 +40,7 @@ QUICK EXAMPLES:
   synmix -t 8 convert -i raw.vcf.gz -o panel --to bed --maf 0.01 --geno 0.1
   synmix -t 8 popgen fst -i panel.bed --pair PopA,PopB --windowed -o fst_out
   synmix -t 8 kin -i panel.bed -o kin_out --prune-ind pruned.ind
-  synmix -t 8 pca -i panel.bed --ref-pops RefPop -o pca_out
+  synmix -t 8 pca -i panel.bed --poplist ref.pops -o pca_out
   synmix pca qc --evec pca_out.evec -i panel.bed --poplist ref.pops -o pca_qc
   synmix -t 8 fstat f4 -i panel.bed --popfile quartets.txt
   synmix -t 8 fstat fstats -i panel.bed --poplist pops.txt -o basis.fstats

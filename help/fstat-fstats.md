@@ -21,8 +21,9 @@ INPUT & OUTPUT:
                                   familynames/hashcheck; CLI overrides parfile; `output:` is rejected)
   --geno-file, --bed-file <file>  Override genotype file (.bed / .geno)
   --snp-file, --bim-file <file>   Override SNP/BIM file (.snp / .bim)
-  --ind-file, --fam-file <file>   Override IND/FAM file (aligns by ID for .bed/.fam;
-                                  text EIGENSTRAT follows original genotype-column order)
+  --ind-file, --fam-file <file>   With -i panel.bed and its original .fam, align a .ind by ID.
+                                  Replacement .fam, text EIGENSTRAT and explicit three-file
+                                  input without -i use genotype-column order.
   --poplist <file>                Population list (1 pop/line; first = basepop; optional, defaults to
                                   active populations in first-seen order)
   --inbreedlist <file>            Per-pop inbreed YES list (unlisted pops use inbreed: NO)

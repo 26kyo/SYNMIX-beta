@@ -84,6 +84,9 @@ INPUT TSV FORMAT (headered; empty or '.' uses default; trim5/trim3 override trim
   bam	sample	group	sex	mode	trim	trim5	trim3
   s1.bam	S1	Anc	M	randomhap+ss+tv	2	.	.
   s2.bam	S2	Mod	F	maj+downsample+min-depth=3	2	5	1
+  * Set sample IDs, groups and sexes in the TSV. Do not combine --input-tsv with
+    --samples, --sample-name-file, --pops or --sexes. Empty optional fields inherit
+    defaults such as --pop, --sex, --mode and --trim. Check called_snps in the QC table.
   * Mode tokens: base (randomhap|maj|randomdip) + optional +ss (single-stranded),
     +ds (double-stranded), +tv (skip transitions), +ts-missing (mask transitions to 9),
     +downsample, +ds=<N> (enable downsample AND set min-depth=N), +min-depth=<N> (depth only).
