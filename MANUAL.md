@@ -2,7 +2,7 @@
 
 [返回下载页](README.md) · [古 DNA 实战上手](QUICKSTART.md) · [总帮助](help/synmix.md) · [格式矩阵](help/io-matrix.md) · [命令列表](help/list.md) · [版本](help/version.md)
 
-`synmix-beta-1.0.2`（`--version` 输出 `synmix v1.0.2-beta`）的核心计算引擎与 `SYNMIX v2.5.5` 保持一致，同时合入了完整的 `--help` 文本修订及两处 `fstat` 命令行校验与退出码修正。本手册基于安装包内 `example/` 合成数据，按常规古 DNA 分析顺序演示全部 8 个核心命令的基本用法与关键边界条件。
+`synmix-beta-1.0.2`（`--version` 输出 `synmix v1.0.2-beta`）的核心计算引擎与论文正式版 `SYNMIX v2.5.5` 保持一致，同时合入了完整的 `--help` 文本修订、两处 `fstat` 命令行校验与退出码修正，以及 1.0.2 新增的三项接口修复（`call --input-tsv` 保留可选尾列空值并拒绝冲突参数、`pca qc` 按 `#eigvals:` 兼容数字群体名、以及短 IID 歧义回退报错）。本手册基于安装包内 `example/` 合成数据，按常规古 DNA 分析顺序演示全部 8 个核心命令的基本用法与关键边界条件。
 
 ## 运行约定与示例数据说明
 
@@ -35,9 +35,10 @@ cd example
 
 传入外部 `--ind-file` 时，不同输入格式的对齐方式如下：
 
+- **PLINK BED 保留原配套 `.fam` 并以 `-i panel.bed` 加载、另传外部三列 `.ind`**（`pca`、`pca qc`、`kin`、`fstat`、`popgen`）：按样本 ID 对齐（`FID:IID` 或无歧义短 IID）。
+- **直接替换 `.fam` 本身，或省略 `-i` 显式传入 BED/BIM/IND 三文件**（`kin`、`pca`、`fstat`）：按位置读取，须保持与原基因型列一致的样本顺序。
 - **文本 EIGENSTRAT 与 `convert` 读取 PLINK BED**：沿用原版 `convertf`/`mcio.c` 规范，三列 `.ind`（或外部个体表）按基因型列顺序**逐行替换**，替换前须逐行核对样本顺序。
-- **PLINK BED 直接分析**（`pca`、`pca qc`、`kin`、`fstat`、`popgen`）：外部三列 `.ind` 按样本 ID 对齐（`FID:IID` 或无歧义的短 IID）。
-- **`popgen` 更新群体标签**：优先使用无表头的两列 `<样本ID> <群体名>` 映射；该格式在所有输入类型下均按样本 ID 对齐，且须保证 ID 唯一。
+- **`popgen` 两列映射与伪单倍体名单**：优先使用无表头的两列 `<样本ID> <群体名>` 映射，该格式在所有输入类型下均按样本 ID 对齐；完整 ID 匹配失败并触发短 IID 回退时，若发生跨家系重名歧义将报错拒绝（使用完整 `FID:IID` 可正常匹配）。
 - **PACKED 格式**：默认通过文件头哈希校验个体顺序；请勿为绕过顺序错配而关闭校验（`--no-hashcheck`）。
 
 ### 2. 染色体命名与筛选范围
@@ -111,6 +112,7 @@ SYNMIX 不内置物种预设，也不会默认将非人物种截断至人类 22 
 为演示两种输入方式，上述示例将同一条读段分别命名为 `S1` 与 `S2`，因此合并结果 `joined.geno` 中两行均为 `22`（实际分析中请勿重复计入同一个体）。
 
 **注意事项**：
+- `--input-tsv` 表格中可选尾部列允许留空（或填 `.`）以取默认值；不得与 `--samples`、`--sample-name-file`、`--pops`、`--sexes` 混用（会报错拒绝），但仍可用 `--pop`、`--sex`、`--mode`、`--trim` 设置空单元格的全局默认值。
 - `majority` 模式在出现等票平局时默认随机抽取（`--tie-break random`，种子默认 `42`）；如需置缺失，请显式指定 `--tie-break missing`。
 - 使用 `--mpileup`（包括默认标准输入）时，**必须**同时指定 `--samples` 或 `--sample-name-file`。
 - 若 BAM 使用 `=` 字符编码参考匹配碱基（如 `samtools calmd -e` 产物），须同时提供 `--ref`。

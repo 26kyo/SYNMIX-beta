@@ -4,7 +4,7 @@ SYNMIX 将常规古 DNA 与群体遗传学分析整合为单个静态链接的 L
 
 本仓库提供面向试用与评估的独立版本 **`synmix-beta-1.0.2`**（核心计算逻辑和正式版保持一致），不含源码。
 
-**[下载试用包（tar.gz）](https://github.com/26kyo/SYNMIX-beta/raw/main/synmix-beta-1.0.2-linux-x86_64.tar.gz)**　·　[古 DNA 实战上手（推荐先看）](QUICKSTART.md)　·　[详细手册](MANUAL.md)　·　[命令行 `--help` 参考](help/synmix.md)　·　[校验值](SHA256SUMS)
+**[下载试用包（tar.gz）](https://github.com/26kyo/SYNMIX-beta/raw/main/synmix-beta-1.0.2-linux-x86_64.tar.gz)**　·　[古 DNA 实战上手（推荐先看）](QUICKSTART.md)　·　[详细手册](MANUAL.md)　·　[命令行 `--help` 参考](help/synmix.md)　·　[校验值](https://raw.githubusercontent.com/26kyo/SYNMIX-beta/main/SHA256SUMS)
 
 ## 下载与校验
 
@@ -49,6 +49,6 @@ cat demo.fst.genome.tsv
 
 初次上手建议直接查阅 [QUICKSTART.md](QUICKSTART.md)（按 5 类真实古 DNA 场景给出完整模板与结果解读）。
 
-在实际数据上运行前，请参阅 [MANUAL.md](MANUAL.md)，重点确认以下事项：PLINK `.fam` 文件在不同命令中对第 1 列与第 6 列的默认解析差异、外部 `.ind` 文件的样本顺序规则（文本 EIGENSTRAT 与 `convert` 读 BED 按行替换，PLINK 分析路径及 `popgen` 两列映射按 ID 对齐）、非人物种的 `--chrom-map` 与 `--numchrom` 配置，以及若干关键命令行约定（如 `pca -p` 需显式指定 `numoutlieriter: 0`；`fstat fstats` 参数文件须使用 `fstatsoutname:` 而非 `output:`；`--inbreed` 与 `--inbreed-override` 不可互换；`fstat f3 --outgroup-pop` 未开启外群模式时会直接报错；`dstat`/`f4 --strict-low-blocks` 在低区块提前终止时返回非零退出码）。
+在实际数据上运行前，请参阅 [MANUAL.md](MANUAL.md)，重点确认以下事项：PLINK `.fam` 文件在不同命令中对第 1 列与第 6 列的默认解析差异、外部 `.ind`/`.fam` 文件的样本顺序规则（保留原 `.fam` 并以 `-i` 加载、另传三列 `.ind` 时按 ID 对齐；替换 `.fam` 本身、文本 EIGENSTRAT 与 `convert` 读 BED 按行替换；`popgen` 两列映射按 ID 对齐并拒绝歧义短名）、非人物种的 `--chrom-map` 与 `--numchrom` 配置，以及若干关键命令行约定（如 `pca -p` 需显式指定 `numoutlieriter: 0`；`fstat fstats` 参数文件须使用 `fstatsoutname:` 而非 `output:`；`--inbreed` 与 `--inbreed-override` 不可互换；`fstat f3 --outgroup-pop` 未开启外群模式时会直接报错；`dstat`/`f4 --strict-low-blocks` 在低区块提前终止时返回非零退出码）。
 
 [试用说明](NOTICE.txt) · [第三方组件许可](THIRD_PARTY.txt)
