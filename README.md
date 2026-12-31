@@ -4,15 +4,15 @@ SYNMIX 将常规古 DNA 与群体遗传学分析整合为单个静态链接的 L
 
 本仓库提供面向试用与评估的独立版本 **`synmix-beta-1.0.2`**（核心计算逻辑和正式版保持一致），不含源码。
 
-**[下载试用包（tar.gz）](https://github.com/26kyo/SYNMIX-beta/raw/main/synmix-beta-1.0.2-linux-x86_64.tar.gz)**　·　[古 DNA 实战上手（推荐先看）](QUICKSTART.md)　·　[详细手册](MANUAL.md)　·　[命令行 `--help` 参考](help/synmix.md)　·　[校验值](https://raw.githubusercontent.com/26kyo/SYNMIX-beta/main/SHA256SUMS)
+**[下载试用包（tar.gz）](https://github.com/26kyo/SYNMIX-beta/releases/download/v1.0.2-beta/synmix-beta-1.0.2-linux-x86_64.tar.gz)**　·　[古 DNA 实战上手（推荐先看）](QUICKSTART.md)　·　[详细手册](MANUAL.md)　·　[命令行 `--help` 参考](help/synmix.md)　·　[校验值](https://github.com/26kyo/SYNMIX-beta/releases/download/v1.0.2-beta/SHA256SUMS)
 
 ## 下载与校验
 
 请在新建目录中执行以下命令（若通过网页下载，请同时下载压缩包与 `SHA256SUMS`，再从 `sha256sum` 步骤开始）：
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/26kyo/SYNMIX-beta/main/synmix-beta-1.0.2-linux-x86_64.tar.gz
-curl -fLO https://raw.githubusercontent.com/26kyo/SYNMIX-beta/main/SHA256SUMS
+curl -fLO https://github.com/26kyo/SYNMIX-beta/releases/download/v1.0.2-beta/synmix-beta-1.0.2-linux-x86_64.tar.gz
+curl -fLO https://github.com/26kyo/SYNMIX-beta/releases/download/v1.0.2-beta/SHA256SUMS
 sha256sum -c SHA256SUMS && tar -xzf synmix-beta-1.0.2-linux-x86_64.tar.gz
 cd synmix-beta-1.0.2
 ./synmix --version
