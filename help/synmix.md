@@ -3,7 +3,7 @@
 [手册](../MANUAL.md) · [下载](../README.md)
 
 ```text
-synmix v1.0.0-beta — integrated aDNA toolkit
+synmix v1.0.1-beta — integrated aDNA toolkit
 
 USAGE:
   synmix [GLOBAL OPTIONS] <command> [OPTIONS]

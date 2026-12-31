@@ -20,7 +20,8 @@ INPUT & OUTPUT:
   -i, --in <prefix|file>      (required) Dataset prefix or file (.bed/.bim/.fam/.geno/.snp/.ind)
   --geno-file <file>          Override genotype file
   --snp-file <file>           Override .snp or .bim file
-  --ind-file <file>           Override .ind or .fam file (supports external .ind for .bed/.bim)
+  --ind-file <file>           Override .ind or .fam file (aligns by ID for .bed/.fam;
+                              text EIGENSTRAT follows original genotype-column order)
   -o, --out <prefix>          Output prefix (<prefix>.kin.tsv [+ <prefix>.prune.tsv]; default: stdout)
 
 FILTERING & NAMING:

@@ -16,7 +16,8 @@ INPUT & OUTPUT:
   -o, --out <prefix>            (required) Output prefix (<out>.pbs.tsv)
   --geno-file <file>            Override input genotype file
   --snp-file <file>             Override input .snp/.bim file
-  --ind-file <file>             External .ind or 2-col <id> <pop> map (aligned by sample ID)
+  --ind-file <file>             External 3-col .ind or 2-col <id> <pop> map (2-col map & BED+.fam
+                                align by ID; text EIGENSTRAT replaces by genotype-column order)
 
 METHOD & FILTERS:
   --triple <target,sister,out>  (required unless --triples-file) Population triple (repeatable, no spaces)

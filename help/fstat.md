@@ -29,6 +29,7 @@ NOTES:
     Sample IDs are unchanged. External --ind-file labels take precedence.
   * Sign convention: `fstat dstat` uses D = (BABA - ABBA) / (BABA + ABBA), which is opposite
     in sign to `popgen fd` / `popgen scan` D = (ABBA - BABA) / (ABBA + BABA).
-  * The legacy `qpdstat` entry point defaults to no SE column and stops at the first low-block
-    quartet (exit 0). Use `dstat` or `f4` for SE output and strict non-zero exit handling.
+  * By default, `dstat` and `f4` skip <5-block quartets and exit 0; passing
+    `--strict-low-blocks` terminates early with a non-zero exit code. The legacy `qpdstat`
+    entry point defaults to no SE column and stops at the first low-block quartet (exit 0).
 ```

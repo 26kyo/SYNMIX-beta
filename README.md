@@ -1,25 +1,25 @@
-# SYNMIX Beta · `synmix-beta-1.0.0`
+# SYNMIX Beta · `synmix-beta-1.0.1`
 
-SYNMIX 将常规古 DNA 与群体遗传学分析整合为单个静态链接的 Linux x86_64 可执行文件，基于纯安全 Rust 实现（`unsafe_code = "forbid"`），无需编译或配置外部运行时依赖。
+SYNMIX 将常规古 DNA 与群体遗传学分析整合为单个静态链接的 Linux x86_64 可执行文件，项目自有 Rust 代码禁用 `unsafe`（`unsafe_code = "forbid"`），无需编译或配置外部运行时依赖。
 
-本仓库提供面向试用与评估的独立版本 **`synmix-beta-1.0.0`**（核心计算逻辑和正式版保持一致），不含源码。
+本仓库提供面向试用与评估的独立版本 **`synmix-beta-1.0.1`**（核心计算逻辑和正式版保持一致），不含源码。
 
-**[下载试用包（tar.gz）](https://github.com/26kyo/SYNMIX-beta/raw/main/synmix-beta-1.0.0-linux-x86_64.tar.gz)**　·　[中文使用手册](MANUAL.md)　·　[命令行 `--help` 参考](help/synmix.md)　·　[校验值](SHA256SUMS)
+**[下载试用包（tar.gz）](https://github.com/26kyo/SYNMIX-beta/raw/main/synmix-beta-1.0.1-linux-x86_64.tar.gz)**　·　[中文使用手册](MANUAL.md)　·　[命令行 `--help` 参考](help/synmix.md)　·　[校验值](SHA256SUMS)
 
 ## 下载与校验
 
-请在新建目录中执行以下命令（若已通过网页下载压缩包，可从 `sha256sum` 步骤开始）：
+请在新建目录中执行以下命令（若通过网页下载，请同时下载压缩包与 `SHA256SUMS`，再从 `sha256sum` 步骤开始）：
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/26kyo/SYNMIX-beta/main/synmix-beta-1.0.0-linux-x86_64.tar.gz
+curl -fLO https://raw.githubusercontent.com/26kyo/SYNMIX-beta/main/synmix-beta-1.0.1-linux-x86_64.tar.gz
 curl -fLO https://raw.githubusercontent.com/26kyo/SYNMIX-beta/main/SHA256SUMS
-sha256sum -c SHA256SUMS && tar -xzf synmix-beta-1.0.0-linux-x86_64.tar.gz
-cd synmix-beta-1.0.0
+sha256sum -c SHA256SUMS && tar -xzf synmix-beta-1.0.1-linux-x86_64.tar.gz
+cd synmix-beta-1.0.1
 ./synmix --version
 ./synmix list
 ```
 
-预期输出为 `synmix v1.0.0-beta` 及 8 个核心命令名称。解压后可将 `synmix` 单独复制至用户环境变量路径（如 `~/bin`）或集群共享目录中调用。
+预期输出为 `synmix v1.0.1-beta` 及 8 个核心命令名称。解压后可将 `synmix` 单独复制至用户环境变量路径（如 `~/bin`）或集群共享目录中调用。
 
 ## 快速验证
 
@@ -47,6 +47,6 @@ cat demo.fst.genome.tsv
 
 ## 使用前须知
 
-在实际数据上运行前，请参阅 [MANUAL.md](MANUAL.md)，重点确认以下事项：PLINK `.fam` 文件在不同命令中对第 1 列与第 6 列的默认解析差异、非人物种的 `--chrom-map` 与 `--numchrom` 配置，以及若干关键命令行约定（如 `pca -p` 需显式指定 `numoutlieriter: 0`；`fstat fstats` 参数文件须使用 `fstatsoutname:` 而非 `output:`；`fstat f3 --outgroup-pop` 未开启外群模式时会直接报错；`dstat`/`f4 --strict-low-blocks` 在低区块提前终止时返回非零退出码）。
+在实际数据上运行前，请参阅 [MANUAL.md](MANUAL.md)，重点确认以下事项：PLINK `.fam` 文件在不同命令中对第 1 列与第 6 列的默认解析差异、外部 `.ind` 文件的样本顺序规则（文本 EIGENSTRAT 与 `convert` 读 BED 按行替换，PLINK 分析路径及 `popgen` 两列映射按 ID 对齐）、非人物种的 `--chrom-map` 与 `--numchrom` 配置，以及若干关键命令行约定（如 `pca -p` 需显式指定 `numoutlieriter: 0`；`fstat fstats` 参数文件须使用 `fstatsoutname:` 而非 `output:`；`--inbreed` 与 `--inbreed-override` 不可互换；`fstat f3 --outgroup-pop` 未开启外群模式时会直接报错；`dstat`/`f4 --strict-low-blocks` 在低区块提前终止时返回非零退出码）。
 
 [试用说明](NOTICE.txt) · [第三方组件许可](THIRD_PARTY.txt)

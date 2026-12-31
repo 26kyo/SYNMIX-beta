@@ -11,10 +11,11 @@ SYNMIX Supported formats and external tools
                  PLINK BED (.bed/.bim/.fam), PED/MAP, TPED/TFAM,
                  EIGENSTRAT (.geno/.snp/.ind), PACKEDANCESTRYMAP, ANCESTRYMAP
                  (convert enforces unidirectional/same-tier flow: no panel -> VCF)
-   Alignments  : BAM + BAI + reference FASTA/.fai (read-write in `readprep` pmd/calmd/trim;
-                 read-only in `call`)
-   PCA         : EIGENSOFT smartpca / PLINK2 .evec / .eval (read-write in `pca`;
-                 post-PCA uncertainty & non-LSQ audit in `pca qc`)
+   Alignments  : BAM (read-write in `readprep` pmd/calmd/trim; read-only in `call`);
+                 reference FASTA where required; .bai/.fai only where indexed access is needed
+                 or written with --write-index
+   PCA         : EIGENSOFT smartpca / PLINK2 .evec / .eval (written by `pca`; external .evec
+                 imported for post-PCA uncertainty & non-LSQ audit in `pca qc`)
    f-stats     : ADMIXTOOLS qpDstat / qp3Pop / qpF4ratio / qpfstats .par & .fstats (##fbasis.)
 
 2. EXTERNAL TOOLS (Excluded from SYNMIX Core -> Use Original Tools via Standard I/O):

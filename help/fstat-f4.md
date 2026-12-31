@@ -26,7 +26,8 @@ INPUT & OUTPUT:
                                   inbreed/familynames/hashcheck/f4mode/printsd/gfromp/xmode; CLI overrides parfile)
   --geno-file, --bed-file <file>  Override genotype file (.bed / .geno)
   --snp-file, --bim-file <file>   Override SNP/BIM file (.snp / .bim)
-  --ind-file, --fam-file <file>   Override IND/FAM file (also overrides .fam / .ind pop labels)
+  --ind-file, --fam-file <file>   Override IND/FAM file (aligns by ID for .bed/.fam;
+                                  text EIGENSTRAT follows original genotype-column order)
   --popfile <file>                (required unless --poplist or -p) 4-pop tuple file (whitespace or ':'; no header)
                                   Example row: PopA PopB PopC PopD
   --poplist <file>                (required unless --popfile or -p) Population list (all 4-pop combinations x 3 topologies)

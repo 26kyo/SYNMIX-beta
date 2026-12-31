@@ -1,12 +1,12 @@
-# `synmix-beta-1.0.0` 中文使用手册
+# `synmix-beta-1.0.1` 中文使用手册
 
 [返回下载页](README.md) · [总帮助](help/synmix.md) · [格式矩阵](help/io-matrix.md) · [命令列表](help/list.md) · [版本](help/version.md)
 
-`synmix-beta-1.0.0`（`--version` 输出 `synmix v1.0.0-beta`）的核心计算引擎与 `SYNMIX v2.5.5` 保持一致，同时合入了完整的 `--help` 文本修订及两处 `fstat` 命令行校验与退出码修正。本手册基于安装包内 `example/` 合成数据，按常规古 DNA 分析顺序演示全部 8 个核心命令的基本用法与关键边界条件。
+`synmix-beta-1.0.1`（`--version` 输出 `synmix v1.0.1-beta`）的核心计算引擎与 `SYNMIX v2.5.5` 保持一致，同时合入了完整的 `--help` 文本修订及两处 `fstat` 命令行校验与退出码修正。本手册基于安装包内 `example/` 合成数据，按常规古 DNA 分析顺序演示全部 8 个核心命令的基本用法与关键边界条件。
 
 ## 运行约定与示例数据说明
 
-解压后从 `synmix-beta-1.0.0/` 进入 `example/` 目录，第 1–6 节示例默认在同一目录内按顺序执行。如需重复运行，建议重新解压一份新的 `example/` 目录，以避免旧输出文件混入。
+解压后从 `synmix-beta-1.0.1/` 进入 `example/` 目录，第 1–6 节示例默认在同一目录内按顺序执行。如需重复运行，建议重新解压一份新的 `example/` 目录，以避免旧输出文件混入。
 
 ```bash
 cd example
@@ -23,7 +23,7 @@ cd example
 
 ## 使用前须知：默认语义与常见边界
 
-### 1. `.fam` 文件在不同命令中的默认解析规则
+### 1. `.fam` 与外部 `.ind` 样本顺序规则
 
 | 命令 | 默认群体来源 | 处理建议 |
 | :--- | :--- | :--- |
@@ -32,6 +32,13 @@ cd example
 | `kin` | 第 1 列（FID），默认仅保留 IID。 | 需留意不同家系间是否存在同名样本。 |
 
 使用自有 PLINK 数据前，应先核查 `.fam` 文件各列含义：**部分数据集中 FID 仅为家系编号或流水号**。若第 1 列与第 6 列均不含正确群体标签，应提供包含准确分组的 `.ind` 文件并通过 `--ind-file` 传入。运行 `pca` 与 `pca qc` 时，双方在分组、样本 ID、染色体筛选及 `--malexhet` 设置上须保持一致。
+
+传入外部 `--ind-file` 时，不同输入格式的对齐方式如下：
+
+- **文本 EIGENSTRAT 与 `convert` 读取 PLINK BED**：沿用原版 `convertf`/`mcio.c` 规范，三列 `.ind`（或外部个体表）按基因型列顺序**逐行替换**，替换前须逐行核对样本顺序。
+- **PLINK BED 直接分析**（`pca`、`pca qc`、`kin`、`fstat`、`popgen`）：外部三列 `.ind` 按样本 ID 对齐（`FID:IID` 或无歧义的短 IID）。
+- **`popgen` 更新群体标签**：优先使用无表头的两列 `<样本ID> <群体名>` 映射；该格式在所有输入类型下均按样本 ID 对齐，且须保证 ID 唯一。
+- **PACKED 格式**：默认通过文件头哈希校验个体顺序；请勿为绕过顺序错配而关闭校验（`--no-hashcheck`）。
 
 ### 2. 染色体命名与筛选范围
 
@@ -51,7 +58,7 @@ SYNMIX 不内置物种预设，也不会默认将非人物种截断至人类 22 
 `-t`/`--threads`、`--numchrom` 与 `--chrom-map` 通常可置于子命令之前或之后，但存在两项例外：
 
 - `merge` 不使用多线程：前置 `-t` 会被忽略，后置 `-t` 会报未知参数错误。
-- `readprep` 不使用 `--numchrom` 与 `--chrom-map`：前置会被忽略，后置会报未知参数错误。
+- `readprep` 不使用 `--numchrom` 与 `--chrom-map`：其中 `--numchrom` 前置会被忽略、后置报错；`--chrom-map` 前置与后置**均报错**。
 
 ## 常用上游工具对照
 
@@ -61,7 +68,7 @@ SYNMIX 不内置物种预设，也不会默认将非人物种截断至人类 22 
 | `PMDtools 0.60` | `readprep pmd` | 修正单链 `--ss` 似然翻倍与 `--noCpG` 失效问题 |
 | `bamUtil trimBam` | `readprep trim` | 支持原始末端与 `--skip-softclip` 比对末端修剪 |
 | `pileupCaller` | `call` | 支持 `--input-tsv` 直读 BAM 与 `mpileup` 流输入 |
-| `AdmixTools mergeit` | `merge` | 先执行链方向对齐再查重，输出文件原子重命名 |
+| `AdmixTools mergeit` | `merge` | 支持链方向对齐、重复样本检查与输出文件原子重命名 |
 | `convertf` / `PLINK` 过滤 | `convert` | VCF 仅作输入；集成样本/位点过滤、抽稀与 LD pruning |
 | `VCFtools` / `VCF2Dis` / `Dsuite` | `popgen` | 并行解析 `VCF.gz`，倍性感知 $\pi$/$F_{ST}$/PBS/$f_d$ |
 | `READv2` | `kin` | 严格遵循染色体边界、修正末尾区块及加权 jackknife SE |
@@ -98,7 +105,7 @@ SYNMIX 不内置物种预设，也不会默认将非人物种截断至人类 22 
 ```bash
 ../synmix -t 2 call --snp sites.snp --input-tsv samples.tsv --to eigenstrat -o called
 ../synmix -t 2 call --snp sites.snp --bam md.bam --samples S2 --pop Test --mode majority --seed 42 --to packed -o second
-../synmix -t 2 merge -i called.geno second.geno --to eig -o joined
+../synmix merge -i called.geno second.geno --to eig -o joined
 ```
 
 为演示两种输入方式，上述示例将同一条读段分别命名为 `S1` 与 `S2`，因此合并结果 `joined.geno` 中两行均为 `22`（实际分析中请勿重复计入同一个体）。
@@ -123,7 +130,8 @@ SYNMIX 不内置物种预设，也不会默认将非人物种截断至人类 22 
 **注意事项**：
 - `convert` 的 `--to` 参数可省略：未指定时默认输出 `packed`，或依据 `-o` 后缀自动推断（如 `-o out.bed`）。在生产脚本中仍建议显式指定 `--to`。
 - `VCF`/`VCF.gz` 仅支持作为输入，不支持输出 VCF（原始 `VCF -> VCF` 过滤应先使用 `bcftools`）。
-- 当遗传图谱数值落在 `(5, 100]` 区间时，程序会提示单位歧义并拦截，请显式指定 `--genpos-unit morgans` 或 `--genpos-unit cm`。
+- 当遗传图谱数值落在 `(5, 100]` 区间时，直接 CLI `auto` 模式会报错拦截（退出码 `1`）；使用 `-p` 参数文件且未通过 CLI 覆盖单位时，仅输出警告并按 Morgan 保留（退出码 `0`）。已知单位时应显式指定 `--genpos-unit morgans` 或 `--genpos-unit cm`。
+- 导出 BED 时若需在 `.fam` 第 1 列与第 6 列保留群体名，可同时指定 `--familypopnames YES --outputgroup YES`（须留意其他外部工具可能仍要求第 6 列为数值表型）。
 
 ## 4. 亲缘推断、PCA 与投影误差评估
 
@@ -139,10 +147,10 @@ SYNMIX 不内置物种预设，也不会默认将非人物种截断至人类 22 
 
 **注意事项**：
 - `kin` 仅在同时指定 `-o` 与 `--prune-ind` 时才写出 `<out>.prune.tsv`；指定 `--norm-method value` 时须同时提供正的有限值 `--norm-val`。
-- 仅设置 `--lsqproject YES` 不会自动划分参考样本与投影样本，必须配合 `--poplist`、`--ref-pops` 或 `--project-pops` 之一使用。
+- 仅设置 `--lsqproject YES` 时程序可正常运行并将全部非 Ignore 样本联合拟合；需要划分参考样本与投影样本时，须配合 `--poplist`、`--ref-pops` 或 `--project-pops` 之一使用。
 - **使用 `pca -p smartpca.par` 时，参数文件中必须显式写入 `numoutlieriter: 0`**；若省略该键，将按上游默认值 `5` 解析并被拒绝。
 - `pca qc` 默认将参考样本视为二倍体、投影样本视为单倍体。本示例中的投影样本同为二倍体，故显式传入 `--ploidy 2`。
-- 运行 `pca qc` 后应首先检查 `check.audit.json` 中的 `compat_status`。该字段共有三种状态：`PASS_LSQ_COMPATIBLE`（本例预期状态，`n_target_audited` 为 `5`）、`COMPAT_FAIL_NON_LSQ`（非 LSQ 输入，未传 `--force` 时以非零状态码退出），以及 **`NO_TARGET_COORDS_IN_EVEC`**（无可审计投影样本时仍以退出码 `0` 结束并照常写出两张 TSV，不得视作审计通过）。
+- 运行 `pca qc` 后应首先检查 `check.audit.json` 中的 `compat_status`。该字段共有三种状态：`PASS_LSQ_COMPATIBLE`（本例预期状态，`n_target_audited` 为 `5`）、`COMPAT_FAIL_NON_LSQ`（上游坐标与本次 LSQ 重建不相容，未传 `--force` 时以非零状态码退出；该状态**不能单凭自身推断上游采用了非 LSQ 算法**，样本顺序、参考群定义、过滤条件、坐标精度或过严阈值均可能触发；`--force` 仅允许写出文件，不改变诊断结论），以及 **`NO_TARGET_COORDS_IN_EVEC`**（无可审计投影样本时仍以退出码 `0` 结束并照常写出两张 TSV，不得视作审计通过）。
 
 ## 5. 群体遗传统计
 
@@ -179,7 +187,7 @@ SYNMIX 不内置物种预设，也不会默认将非人物种截断至人类 22 
 所有群体列表文件均不含表头。四元组顺序为 `A B C D`，`f4` 计算 `(pA - pB)(pC - pD)`；三元组第 3 列在 `f3` 中为目标群体，在 `outgroup-f3` 中为外群（外群 `f3` 报告值为原始值的 1,000 倍）。
 
 **注意事项**：
-- **`D` 统计量符号约定**：`fstat dstat` 定义为 `BABA - ABBA`，`popgen fd` 与 `scan` 定义为 `ABBA - BABA`。仅在四元组顺序、过滤与计数完全一致时二者互为相反数，不可仅凭正负号直接推断基因流方向。
-- **`fstat f3 --outgroup-pop` 校验**：单独向 `fstat f3` 传入 `--outgroup-pop` 会直接返回错误；外群 $f_3$ 须使用 `fstat outgroup-f3` 或显式加 `--outgroup`。默认模式下，若第三群体（`f3`/`outgroup-f3`）或基群（`fstats`）不含观测杂合位点（如纯伪单倍体），程序将报错提示（应按实际数据设置 `--inbreed` 或 `--inbreed-override`）。
-- **`--strict-low-blocks` 退出码**：`dstat`/`f4` 遇到非零区块数 `<5` 的四元组时，将打印 `enough!` 并以非零状态码退出（仅旧兼容入口 `qpdstat` 保留退出码 `0`）。
-- **`fstat fstats` 输出配置**：参数文件中必须使用 `fstatsoutname:`，不得使用 `output:`（该键会被拒绝）。省略 `--poplist` 时按非忽略样本首次出现顺序确定群体及基群；省略 `-o` 时不写出基底文件，指定 `-o` 时按原始路径写出且不自动追加 `.fstats` 后缀。
+- **`D` 统计量符号约定**：`fstat dstat` 定义为 `(BABA - ABBA) / (BABA + ABBA)`，`popgen fd` 与 `scan` 定义为 `(ABBA - BABA) / (ABBA + BABA)`。仅在四元组顺序、过滤与计数完全一致时二者互为相反数，不可仅凭正负号直接推断基因流方向。
+- **`fstat f3 --outgroup-pop` 与近交参数校验**：单独向 `fstat f3` 传入 `--outgroup-pop` 会直接返回错误；外群 $f_3$ 须使用 `fstat outgroup-f3` 或显式加 `--outgroup`。默认模式下，`f3`/`outgroup-f3` 检查第三群体杂合度，`fstats` 检查基群杂合度；遇无杂合报错时，应先核验分型方式、倍性与统计模型。`--inbreed` 会改变估计量（近交杂合度校正）；`--inbreed-override` **仅 `f3`/`outgroup-f3` 支持**（`fstats` 不接受），且仅跳过无杂合检查、不改变估计量，不可替代 `--inbreed`。`fstats` 的 `inbreed` 默认跟随 `--allsnps`，显式指定或通过 `--inbreedlist` 按群体设置时另行核对。
+- **`--strict-low-blocks` 退出码**：默认跳过非零区块数 `<5` 的四元组并退出 `0`；仅显式启用 `--strict-low-blocks` 时，`dstat`/`f4` 在触发提前终止后打印 `enough!` 并以非零状态码退出（旧兼容入口 `qpdstat` 仍保留退出码 `0`）。
+- **`fstat fstats` 输出配置**：参数文件中必须使用 `fstatsoutname:`，不得使用 `output:`（该键会被拒绝）。省略 `--poplist` 时按非忽略样本首次出现顺序确定群体及基群；仅当 `-o` 与参数文件 `fstatsoutname:` 均缺省时不写出基底文件，指定任一路径时按原始路径写出且不自动追加 `.fstats` 后缀。

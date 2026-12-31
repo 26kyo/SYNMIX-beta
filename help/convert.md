@@ -6,7 +6,7 @@
 synmix convert — genotype format converter & panel filter
 
 USAGE:
-  synmix convert -i <prefix|file> -o <prefix> --to <fmt> [OPTIONS]
+  synmix convert -i <prefix|file> -o <prefix> [--to <fmt>] [OPTIONS]
   synmix convert -p <file>
 
 EXAMPLES:
@@ -23,6 +23,7 @@ INPUT & OUTPUT:
   --geno-file / --bed-file / --ped-file / --tped-file <file>    Override input genotype file
   --snp-file / --bim-file / --map-file <file>                   Override input SNP/map file
   --ind-file / --fam-file / --pedind-file / --tfam-file <file>  Override input individual file
+                                (replaces sample table by position; keep genotype-column order)
   -o, --out <prefix>        (required unless -p or explicit outputs) Output prefix
   --to <fmt>                Output format: packed | eig | anc | bed | ped | tped (default: packed;
                             without --to, synmix infers format from -o suffix .bed/.ped/.tped/.eig/.packed;
@@ -109,6 +110,9 @@ NOTES:
     disables) keeps the shorter ID, or the lexicographically larger ID on ties (e.g. rs001 vs
     rs002 keeps rs002). BED/EIG/PACKED/PED sort before dedup when pordercheck is NO; streaming
     VCF/TPED does NOT sort and only compares adjacent kept records.
+  * Genetic map unit ambiguity (max value in (5, 100]): direct CLI `auto` mode fails (exit 1),
+    whereas `-p` without CLI --genpos-unit warns and treats values as Morgans (exit 0). Pass
+    --genpos-unit morgans|cm explicitly when the unit is known.
   * Legacy convertf flags (--minchrom/--maxchrom/--maxmissfrac/--maxmissing/--outputall/
     --familypopnames/--outputgroup/--sevencolumnped/--malexhet/--phasedmode/--badpedignore/
     --pordercheck) are still accepted; see the online manual for details.

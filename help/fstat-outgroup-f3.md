@@ -26,7 +26,8 @@ INPUT & OUTPUT:
                                   gfromp/familynames/hashcheck; CLI overrides parfile)
   --geno-file, --bed-file <file>  Override genotype file (.bed / .geno)
   --snp-file, --bim-file <file>   Override SNP/BIM file (.snp / .bim)
-  --ind-file, --fam-file <file>   Override IND/FAM file (also overrides .fam / .ind pop labels)
+  --ind-file, --fam-file <file>   Override IND/FAM file (aligns by ID for .bed/.fam;
+                                  text EIGENSTRAT follows original genotype-column order)
   --popfile <file>                (required unless --sources or -p) 3-pop tuple file (no header; ':' allowed)
                                   Example row: Source1 Source2 Target  (or Pop1 Pop2 Outgroup)
   --target <pop>                  Target population for admixture f3 (pair with --sources)
@@ -39,6 +40,7 @@ METHOD & FILTERS:
   --outgroup                      Enable outgroup mode (default in outgroup-f3/of3; denom = 0.001)
   --admix                         Disable outgroup mode (default in f3; denom = 2*h1)
   --inbreed                       Enable inbreeding heterozygosity correction
+  --inbreed-override              Skip third-pop heterozygosity check only (does NOT apply --inbreed correction)
   --full-precision                Machine-readable IEEE-754 %.15e output
   --chrom-map <FILE>              Rename input chromosomes before filtering (source/target TSV)
   --numchrom <N>                  Autosomes 1..N (N 1..87); omitted: autosomes and other contigs
@@ -65,5 +67,6 @@ NOTES:
     so reported values are 1000x the unscaled f3 (e.g., reported 50.0 => unscaled 0.050).
   * Use `outgroup-f3` or pass `--outgroup` for outgroup scaling; passing `--outgroup-pop`
     to `fstat f3` without outgroup mode returns an error. By default, a third population with
-    no observed heterozygotes triggers an error in both modes.
+    no observed heterozygotes triggers an error in both modes. `--inbreed-override` only skips
+    this check and is not interchangeable with `--inbreed`.
 ```

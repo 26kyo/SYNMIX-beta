@@ -6,7 +6,7 @@
 synmix fstat fstats — precompute .fstats file for qpAdm / qpGraph (alias: qpfstats)
 
 USAGE:
-  synmix fstat fstats -i <prefix|file> --poplist <file> -o <file> [OPTIONS]
+  synmix fstat fstats -i <prefix|file> [--poplist <file>] [-o <file>] [OPTIONS]
   synmix fstat fstats -p <file> [OPTIONS]
 
 EXAMPLES:
@@ -21,7 +21,8 @@ INPUT & OUTPUT:
                                   familynames/hashcheck; CLI overrides parfile; `output:` is rejected)
   --geno-file, --bed-file <file>  Override genotype file (.bed / .geno)
   --snp-file, --bim-file <file>   Override SNP/BIM file (.snp / .bim)
-  --ind-file, --fam-file <file>   Override IND/FAM file (also overrides .fam / .ind pop labels)
+  --ind-file, --fam-file <file>   Override IND/FAM file (aligns by ID for .bed/.fam;
+                                  text EIGENSTRAT follows original genotype-column order)
   --poplist <file>                Population list (1 pop/line; first = basepop; optional, defaults to
                                   active populations in first-seen order)
   --inbreedlist <file>            Per-pop inbreed YES list (unlisted pops use inbreed: NO)
@@ -56,11 +57,13 @@ NOTES:
   * X homozygotes in males contribute one copy; X heterozygotes in males are missing.
   * With --numchrom 32, use X or chrX on input; numeric 33/34 are ambiguous and excluded.
   * Explicit Y, Z, W, MT, and XY/PAR are excluded. Selecting X with --chrom includes it.
-  * In a parameter file, use `fstatsoutname:` (the `output:` key is rejected). Without -o,
-    basis statistics are computed without saving a file. Under default `inbreed: NO`, a
-    base population with no observed heterozygotes triggers an error.
+  * In a parameter file, use `fstatsoutname:` (the `output:` key is rejected). Basis
+    statistics are not written to disk only when both -o and parfile `fstatsoutname:` are
+    omitted. Under default `inbreed: NO`, a base population with no observed heterozygotes
+    triggers an error.
 
 OUTPUT FILES:
-  <out>.fstats    Standard `##fbasis.` basis consumed via `fstatsname:` by original qpAdm,
+  <file>          Explicit path from -o or `fstatsoutname:` (no automatic `.fstats` suffix).
+                  Standard `##fbasis.` basis consumed via `fstatsname:` by original qpAdm,
                   qpWave, qpGraph, and ADMIXTOOLS 2.
 ```

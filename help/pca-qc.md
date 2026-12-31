@@ -29,7 +29,8 @@ INPUT & OUTPUT:
   --bfile <prefix>                PLINK prefix (alternative to -i / 3-file input)
   --geno-file <file>              Genotype file (.geno; with --snp-file & --ind-file)
   --snp-file <file>               SNP file (.snp; with --geno-file & --ind-file)
-  --ind-file <file>               Individual file (.ind; or override .fam for -i/--bfile)
+  --ind-file <file>               Individual file (.ind; aligns by ID for .bed/.fam,
+                                  genotype-column order for text EIGENSTRAT)
   --poplist <file>                Reference population labels (one per line)
   --ref-list <file>               Reference sample IDs (exact match against loaded IDs)
   --meta <file>                   4-col TSV: iid pop is_ref ploidy (is_ref 0/1, ploidy 1/2;

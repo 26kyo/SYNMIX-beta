@@ -27,7 +27,8 @@ INPUT & OUTPUT:
   -p, --par <file>                (replaces -i) Parameter file (supports DIR: macro; rejects unsupported keys)
   --geno-file <file>              Override genotype file
   --snp-file <file>               Override .snp or .bim file
-  --ind-file <file>               Override .ind or .fam file (supports external .ind for .bed/.bim)
+  --ind-file <file>               Override .ind or .fam file (aligns by ID for .bed/.fam;
+                                  text EIGENSTRAT follows original genotype-column order)
   -o, --out <prefix>              Output prefix (<prefix>.evec and <prefix>.eval)
   --evec <file>                   Output .evec path (default: stdout unless -o set)
   --eval <file>                   Output .eval path

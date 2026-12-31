@@ -20,7 +20,8 @@ INPUT & OUTPUT:
                                   fancyf4/familynames/hashcheck; CLI overrides parfile)
   --geno-file, --bed-file <file>  Override genotype file (.bed / .geno)
   --snp-file, --bim-file <file>   Override SNP/BIM file (.snp / .bim)
-  --ind-file, --fam-file <file>   Override IND/FAM file (also overrides .fam / .ind pop labels)
+  --ind-file, --fam-file <file>   Override IND/FAM file (aligns by ID for .bed/.fam;
+                                  text EIGENSTRAT follows original genotype-column order)
   --popfile <file>                (required unless -p) 8-pop ratio list (no header)
                                   Example row: A O : X C :: A O : B C
   -o, --out <file>                Write output copy to <file> (always prints to stdout)
