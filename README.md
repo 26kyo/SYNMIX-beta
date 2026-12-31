@@ -2,7 +2,7 @@
 
 SYNMIX 将常规古 DNA 与群体遗传学分析整合为单个静态链接的 Linux x86_64 可执行文件，基于纯安全 Rust 实现（`unsafe_code = "forbid"`），无需编译或配置外部运行时依赖。
 
-本仓库提供面向试用与评估的独立版本线 **`synmix-beta-1.0.0`**（核心计算引擎对齐 `SYNMIX v2.5.5`，已同步修订全部 `--help` 文本及两处 `fstat` 命令行校验与退出码行为），仅分发预编译二进制文件、中文使用手册与合成示例数据，不包含源代码。
+本仓库提供面向试用与评估的独立版本 **`synmix-beta-1.0.0`**（核心计算逻辑和正式版保持一致），不含源码。
 
 **[下载试用包（tar.gz）](https://github.com/26kyo/SYNMIX-beta/raw/main/synmix-beta-1.0.0-linux-x86_64.tar.gz)**　·　[中文使用手册](MANUAL.md)　·　[命令行 `--help` 参考](help/synmix.md)　·　[校验值](SHA256SUMS)
 
