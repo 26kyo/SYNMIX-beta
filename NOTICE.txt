@@ -1,0 +1,7 @@
+SYNMIX v2.5.5 | Binary evaluation distribution
+Copyright (c) 2026 Lingda Sun (26kyo)
+
+This package is provided for download and evaluation. It contains the
+compiled SYNMIX program, documentation and synthetic example data.
+No SYNMIX source code is distributed here. Third-party components retain
+their respective licenses. See THIRD_PARTY.txt.
