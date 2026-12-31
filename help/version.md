@@ -3,5 +3,5 @@
 [手册](../MANUAL.md) · [下载](../README.md)
 
 ```text
-synmix v2.5.5
+synmix v1.0.0-beta
 ```

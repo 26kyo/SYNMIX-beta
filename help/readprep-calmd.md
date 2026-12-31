@@ -13,7 +13,7 @@ EXAMPLES:
 
 INPUT & OUTPUT:
   -i, --in <file>       (required) Input BAM
-  -r, --ref <file>      (required) Reference FASTA (with .fai)
+  -r, --ref <file>      (required) Reference FASTA (builds index in memory if .fai is absent)
   -o, --out <file>      (required) Output BAM file (writes .bai if --write-index is set)
   --write-index         Also create <out>.bai index for output BAM
 

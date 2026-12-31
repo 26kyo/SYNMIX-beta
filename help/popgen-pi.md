@@ -19,7 +19,7 @@ INPUT & OUTPUT:
   --ind-file <file>             External .ind or 2-col <id> <pop> map (aligned by sample ID)
 
 METHOD & FILTERS:
-  --pops <pop1,pop2,...>        Populations to evaluate (no spaces)
+  --pops <pop1,pop2,...>        Populations to evaluate (default: all eligible; no spaces)
   --window-bp <N>               Fixed window size in bp (default: 100000)
   --step-bp <N>                 Fixed step size in bp (default: 100000)
   --window-snps <N>             Fixed window size in SNPs

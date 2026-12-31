@@ -24,8 +24,9 @@ INPUT & OUTPUT:
   --snp-file / --bim-file / --map-file <file>                   Override input SNP/map file
   --ind-file / --fam-file / --pedind-file / --tfam-file <file>  Override input individual file
   -o, --out <prefix>        (required unless -p or explicit outputs) Output prefix
-  --to <fmt>                (required unless -p) packed | eig | anc | bed | ped | tped
-                            (VCF/VCF.gz is input-only; * -> vcf is rejected)
+  --to <fmt>                Output format: packed | eig | anc | bed | ped | tped (default: packed;
+                            without --to, synmix infers format from -o suffix .bed/.ped/.tped/.eig/.packed;
+                            VCF/VCF.gz is input-only; * -> vcf is rejected)
   -p, --par <file>          (replaces -i/-o/--to) Parameter file
   --emit-tv <prefix>        Also write transversion-only (TV) dataset in the same run
   --genoout <file>          Explicit output genotype/TPED path (overrides -o)

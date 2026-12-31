@@ -74,4 +74,7 @@ NOTES:
   * .fam default uses col 6 phenotype (1->Control, 2->Case, 0/-9/9->Ignore; all-ignored resets
     to active '???'). Pass --group-from-fid to use col 1 FID (matching `pca qc` and `convert`).
   * Without -o or --evec, .evec is written to stdout.
+  * In a parameter file (-p), set `numoutlieriter: 0` explicitly (the upstream default of 5
+    is unsupported and rejected). For PLINK groups stored in FID, pass --group-from-fid to
+    both `pca` and `pca qc` unless an external --ind-file supplies the labels.
 ```

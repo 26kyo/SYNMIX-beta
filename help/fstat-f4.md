@@ -38,7 +38,7 @@ METHOD & FILTERS:
   --dstat                         Compute normalized D instead of f4 (default in dstat)
   --printsd / --no-sd             Print or omit standard error (default: on)
   --skip-low-blocks               Warn and skip <5 nonzero-block quartets (default)
-  --strict-low-blocks             Stop on first <5 nonzero-block quartet
+  --strict-low-blocks             Stop on first <5 nonzero-block quartet (exit non-zero in dstat/f4; legacy qpdstat exits 0)
   --inbreed                       Legacy no-op; emits a warning
   --xmode                         Legacy option; male X always counts as one copy
   --id2pops <id1:id2:...>         Assign sample ID as its own population label
@@ -68,4 +68,6 @@ NOTES:
     Values are exact opposites only under identical quartet order, filtering, and counts;
     D reflects relative allele sharing and cannot infer gene-flow direction alone.
   * Sites with missing population frequencies in any of the 4 populations are skipped.
+  * --no-sd does not disable the 5-block check. --inbreed is a legacy no-op (emits a warning).
+    Under --strict-low-blocks in dstat/f4, check stderr and result rows when early stop triggers.
 ```

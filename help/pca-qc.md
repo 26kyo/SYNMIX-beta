@@ -64,7 +64,7 @@ RUNTIME:
 OUTPUT FILES:
   <out>.errbar.tsv    Per-sample PC coords, SEs, ell95_a/b/angle, r95, m_eff, ploidy, status
   <out>.cov.tsv       Per-sample k x k PC covariance matrices
-  <out>.audit.json    LSQ self-audit summary (PASS_LSQ_COMPATIBLE / COMPAT_FAIL_NON_LSQ)
+  <out>.audit.json    LSQ self-audit summary (PASS_LSQ_COMPATIBLE / COMPAT_FAIL_NON_LSQ / NO_TARGET_COORDS_IN_EVEC)
 
 NOTES:
   * Match PCA chromosome filters and --malexhet. PCA QC uncertainty uses
@@ -77,6 +77,9 @@ NOTES:
     then --ploidy (scalar 1/2 overrides non-ref only; file overrides listed IDs).
   * 95% ellipses describe sampling uncertainty of projected PC1-PC2 coordinates under LSQ
     projection (assuming the same normalization/filtering options used to build the .evec).
-    Non-LSQ inputs (e.g. shrinkmode=YES or joint PCA) fail with COMPAT_FAIL_NON_LSQ unless
-    --force is passed.
+    Check `compat_status` in `<out>.audit.json`: `NO_TARGET_COORDS_IN_EVEC` means no projected
+    sample could be audited (not a pass; exits 0 with TSVs); `COMPAT_FAIL_NON_LSQ` stops TSV
+    output unless --force is passed. The audit tests coordinate agreement, not how the PCA
+    was generated. When multiple reference sources are given, precedence is: --meta, --poplist,
+    --ref-list.
 ```

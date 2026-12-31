@@ -16,15 +16,16 @@ EXAMPLES:
 INPUT & OUTPUT:
   -i, --in <prefix|file>          (required unless -p) Dataset prefix or file (.bed/.geno/.snp/.bim/.ind/.fam)
   -p, --par <file>                (replaces -i) Parameter file (genotypename/snpname/indivname/poplistname/
-                                  inbreedlist/fstatsoutname/output/badsnpname/blgsize/numchrom/chrom/nochrom/
+                                  inbreedlist/fstatsoutname/badsnpname/blgsize/numchrom/chrom/nochrom/
                                   noxdata/gfromp/allsnps/inbreed/hires/scale/lambdascale/outpop/details/
-                                  familynames/hashcheck; CLI overrides parfile)
+                                  familynames/hashcheck; CLI overrides parfile; `output:` is rejected)
   --geno-file, --bed-file <file>  Override genotype file (.bed / .geno)
   --snp-file, --bim-file <file>   Override SNP/BIM file (.snp / .bim)
   --ind-file, --fam-file <file>   Override IND/FAM file (also overrides .fam / .ind pop labels)
-  --poplist <file>                (required unless -p) Population list (1 pop/line; first = basepop)
+  --poplist <file>                Population list (1 pop/line; first = basepop; optional, defaults to
+                                  active populations in first-seen order)
   --inbreedlist <file>            Per-pop inbreed YES list (unlisted pops use inbreed: NO)
-  -o, --out, --fstatsout <file>   (required unless -p) Output .fstats file (##fbasis. format)
+  -o, --out, --fstatsout <file>   Output .fstats file written at exact path (no auto suffix; optional)
 
 METHOD & FILTERS:
   --allsnps / --no-allsnps        Use per-fstat valid SNPs instead of full intersection (default: NO)
@@ -55,6 +56,9 @@ NOTES:
   * X homozygotes in males contribute one copy; X heterozygotes in males are missing.
   * With --numchrom 32, use X or chrX on input; numeric 33/34 are ambiguous and excluded.
   * Explicit Y, Z, W, MT, and XY/PAR are excluded. Selecting X with --chrom includes it.
+  * In a parameter file, use `fstatsoutname:` (the `output:` key is rejected). Without -o,
+    basis statistics are computed without saving a file. Under default `inbreed: NO`, a
+    base population with no observed heterozygotes triggers an error.
 
 OUTPUT FILES:
   <out>.fstats    Standard `##fbasis.` basis consumed via `fstatsname:` by original qpAdm,

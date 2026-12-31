@@ -32,4 +32,8 @@ RUNTIME:
   -t, --threads <N>          Worker threads (default: 1)
   -v, --version              Show version
   -h, --help                 Show help
+
+NOTES:
+  * Do not combine --clip with --write-index (soft-clipping shifts alignment POS; sort
+    the clipped BAM by coordinate before indexing). --calmd requires -r <file>.
 ```

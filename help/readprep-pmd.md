@@ -50,4 +50,6 @@ NOTES:
     fragments can also score below threshold).
   * Flag order differs from `call`: pmd uses -m/--min-mapq and -q/--min-baseq, whereas
     call uses -q/--min-mq and -Q/--min-bq. Prefer long flags in scripts.
+  * Select one context filter (--cpg, --nocpg, or --udg-half); if several are supplied,
+    the last one wins. With no output file, only the summary is printed.
 ```

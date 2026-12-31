@@ -29,7 +29,8 @@ INPUT & OUTPUT:
   --ind-file, --fam-file <file>   Override IND/FAM file (also overrides .fam / .ind pop labels)
   --popfile <file>                (required unless --sources or -p) 3-pop tuple file (no header; ':' allowed)
                                   Example row: Source1 Source2 Target  (or Pop1 Pop2 Outgroup)
-  --target, --outgroup-pop <pop>  Target/outgroup population (pair with --sources)
+  --target <pop>                  Target population for admixture f3 (pair with --sources)
+  --outgroup-pop <pop>            Outgroup population for outgroup-f3 (requires outgroup mode)
   --sources <file>                Population list to generate all pairs (S_i, S_j, target/outgroup)
   -o, --out <file>                Write output copy to <file> (always prints to stdout)
   -L <N> / -H <N>                 1-based line range [L, H] for --popfile
@@ -62,4 +63,7 @@ NOTES:
   * Column 3 is the admixed Target in `f3` and the Outgroup in `outgroup-f3`.
   * Under --outgroup, the per-SNP denominator is fixed at 0.001 with no post-rescaling,
     so reported values are 1000x the unscaled f3 (e.g., reported 50.0 => unscaled 0.050).
+  * Use `outgroup-f3` or pass `--outgroup` for outgroup scaling; passing `--outgroup-pop`
+    to `fstat f3` without outgroup mode returns an error. By default, a third population with
+    no observed heterozygotes triggers an error in both modes.
 ```

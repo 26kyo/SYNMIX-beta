@@ -19,7 +19,7 @@ INPUT & OUTPUT:
   --ind-file <file>             External .ind or 2-col <id> <pop> map (aligned by sample ID)
 
 METHOD & FILTERS:
-  --pair <pop1,pop2>            Population pair (repeatable, no spaces)
+  --pair <pop1,pop2>            Population pair (repeatable, no spaces; default: all eligible pairs)
   --pairs-file <file>           File listing population pairs
   --estimator <mode>            hudson | wc (default: hudson)
   --windowed                    Also output sliding-window FST (auto-enabled by --window-* or --step-*)

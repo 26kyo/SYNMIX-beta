@@ -54,4 +54,6 @@ NOTES:
     X is the admixed target population, numerator is `A O : X C`, and denominator is `A O : B C`.
   * NULL is forbidden in the numerator; setting the denominator to `NULL NULL : NULL NULL`
     outputs the numerator f4 directly.
+  * --diffmode requires an even number of rows (at least two): row i in the first half is
+    paired with row i in the second half. Zero denominator outputs NA.
 ```

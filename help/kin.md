@@ -57,7 +57,7 @@ RUNTIME:
 
 OUTPUT FILES:
   <out>.kin.tsv    Pairwise P0, normalized P0, jackknife SE, and kinship class
-  <out>.prune.tsv  Relatedness pruning decisions (written when --prune-ind is set)
+  <out>.prune.tsv  Relatedness pruning decisions (written only when both -o and --prune-ind are set)
   <prune-ind>      Explicit .ind file with removed individuals set to group `Ignore`
 
 NOTES:
@@ -68,4 +68,5 @@ NOTES:
     Sample IDs default to bare IID; --familynames YES prepends FID: only when FID != IID.
   * --min-overlap filters classification only; baseline normalization uses all pairs with
     >= 1 overlapping SNP.
+  * --norm-method value requires a positive finite --norm-val.
 ```

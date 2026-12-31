@@ -71,6 +71,7 @@ READ & SITE FILTERING:
   --no-dedup-overlap            Disable paired-end overlap deduplication
   --chrom-map <file>            2-column source-to-target map for the panel and BAM/mpileup
   --numchrom <N>                Optional autosome count, 1..87 (default: all contigs)
+  --ref <file>                  Reference FASTA (required for BAM reads with '=' bases)
 
 RUNTIME:
   --seed <N>                    Deterministic PRNG seed (default: 42)
@@ -109,7 +110,8 @@ NOTES:
     chr prefix) take priority over numeric codes. With --numchrom 32 and known sex,
     numeric 33/34 require explicit X/Y or Z/W labels. All modes mask female Y and male W.
   * Flag order differs from `readprep pmd`: call uses -q/--min-mq and -Q/--min-bq.
-  * MPILEUP: --min-mq applies only when mpileup includes mapping quality (-s). On plain
+  * MPILEUP: --samples or --sample-name-file is required (including default stdin).
+    --min-mq applies only when mpileup includes mapping quality (-s). On plain
     3-column-per-sample mpileup, default 30 is ignored and explicit --min-mq errors (use
     upstream samtools mpileup -q or pass --min-mq 0). --trim/--trim5/--trim3, non-default
     --exclude-flags, --pe-ss-policy, and --no-dedup-overlap are rejected on mpileup text.

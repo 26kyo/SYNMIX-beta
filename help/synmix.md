@@ -3,7 +3,7 @@
 [手册](../MANUAL.md) · [下载](../README.md)
 
 ```text
-synmix v2.5.5 — integrated aDNA toolkit
+synmix v1.0.0-beta — integrated aDNA toolkit
 
 USAGE:
   synmix [GLOBAL OPTIONS] <command> [OPTIONS]
@@ -51,4 +51,6 @@ NOTES:
   * PCA, kin and fstat exclude sex chromosomes and MT/PAR by default. Use explicit
     X/Y or Z/W for N=32. Legacy numbering requires N in 1..87.
   * Options that take a value also accept --flag=value.
+  * Global -t/--threads does not apply to merge. Neither --numchrom nor --chrom-map applies
+    to readprep. Examples use independently prepared inputs with matching group labels.
 ```
